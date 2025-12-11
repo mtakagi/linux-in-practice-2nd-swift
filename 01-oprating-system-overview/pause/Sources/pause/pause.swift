@@ -10,6 +10,6 @@ import Musl
 @main
 struct pause {
     static func main() {
-        pause()
+        _ = pause()
     }
 }
