@@ -23,12 +23,12 @@ struct fork {
                 free(p)
             }
             
-            exit(0)
+            _exit(1)
         } else if ret > 0 {
             print("親プロセス: pid=\(getpid()), 子プロセスのpid=\(ret)")
-            exit(0)
+            _exit(0)
         }
 
-        exit(1)
+        _exit(1)
     }
 }
