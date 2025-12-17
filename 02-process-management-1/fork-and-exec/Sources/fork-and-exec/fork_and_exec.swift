@@ -24,15 +24,4 @@ struct fork {
 
         exit(1)
     }
-
-    static func makeCString(from str: String) -> UnsafeMutablePointer<CChar> {
-      let utf8 = str.utf8CString
-      let count = utf8.count 
-
-    let result = UnsafeMutableBufferPointer<CChar>.allocate(capacity: count)
-    _ = utf8.withUnsafeBufferPointer { baseAddress in
-        result.initialize(from: baseAddress)
-    }
-    return result.baseAddress!
-    }
 }
