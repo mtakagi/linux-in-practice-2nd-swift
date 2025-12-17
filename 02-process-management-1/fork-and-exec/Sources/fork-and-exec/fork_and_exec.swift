@@ -15,7 +15,14 @@ struct fork {
             carg.append(nil)
             
             print("子プロセス: pid=\(getpid()), 親プロセスのpid=\(getppid())")
-            execve("/bin/echo", &carg, nil)
+            _ = "/bin/echo".withCString() { cPath in
+                execve(cPath, &carg, nil)
+            }
+
+            for p in carg where p != nil {
+                free(p)
+            }
+            
             exit(0)
         } else if ret > 0 {
             print("親プロセス: pid=\(getpid()), 子プロセスのpid=\(ret)")
