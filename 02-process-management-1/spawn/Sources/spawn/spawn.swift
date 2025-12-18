@@ -12,7 +12,7 @@ struct spawn {
 
         carg.append(nil)
 
-        _ = "bin/echo".withCString() { cPath in 
+        _ = "/bin/echo".withCString() { cPath in 
             posix_spawn(&pid, cPath, nil, nil, &carg, nil)
         }
         print("echoコマンドを生成しました")
