@@ -1,0 +1,42 @@
+// swift-tools-version: 6.4
+import PackageDescription
+
+func experiment(
+    _ chapter: String,
+    _ name: String,
+    exclude: [String] = []
+) -> Target {
+    .executableTarget(
+        name: "ch\(chapter.prefix(2))-\(name)",
+        path: "\(chapter)/\(name)",
+        exclude: exclude
+    )
+}
+
+let package = Package(
+    name: "linux-in-practice-2nd-swift",
+    targets: [
+        // Chapter 01
+        experiment(
+            "01-operating-system-overview",
+            "hello",
+            exclude: ["hello.log"]
+        ),
+        experiment("01-operating-system-overview", "inf-loop"),
+        experiment("01-operating-system-overview", "pause"),
+        experiment("01-operating-system-overview", "syscall-inf-loop"),
+        // Chapter 02
+        experiment("02-process-management-1", "fork"),
+        experiment("02-process-management-1", "fork-and-exec"),
+        experiment("02-process-management-1", "intignore"),
+        experiment(
+            "02-process-management-1", 
+            "pause",
+            exclude: ["Makefile"]
+        ),
+        experiment("02-process-management-1", "spawn"),
+        experiment("02-process-management-1", "spawn-by-fork-and-exec"),
+        // Chapter 03
+        experiment("03-process-scheduler", "load"),
+    ]
+)
