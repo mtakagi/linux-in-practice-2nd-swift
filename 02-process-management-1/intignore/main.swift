@@ -3,12 +3,7 @@
 
 import Glibc
 
-@main
-struct intignore {
-    static func main() {
-        signal(SIGINT, SIG_IGN)
-        while true {
+signal(SIGINT, SIG_IGN)
+while true {
 
-        }
-    }
 }

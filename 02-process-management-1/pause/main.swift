@@ -7,13 +7,4 @@ import Glibc
 import Musl
 #endif
 
-@main
-struct pause {
-    static func main() {
-#if canImport(Glibc)
-    Glibc.pause()
-#elseif canImport(Musl)
-    Musl.pause()
-#endif
-    }
-}
+pause()

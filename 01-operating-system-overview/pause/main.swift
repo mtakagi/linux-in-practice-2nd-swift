@@ -7,9 +7,4 @@ import Glibc
 import Musl
 #endif
 
-@main
-struct pause {
-    static func main() {
-        _ = pause()
-    }
-}
+pause()

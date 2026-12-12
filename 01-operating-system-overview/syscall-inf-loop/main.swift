@@ -3,11 +3,6 @@
 
 import Glibc
 
-@main
-struct syscall_inf_loop {
-    static func main() {
-        while true {
-            getppid()
-        }
-    }
+while true {
+    getppid()
 }

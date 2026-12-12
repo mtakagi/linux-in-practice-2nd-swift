@@ -32,7 +32,7 @@ let package = Package(
         experiment("02-process-management-1", "fork-and-exec"),
         experiment("02-process-management-1", "intignore"),
         experiment(
-            "02-process-management-1", 
+            "02-process-management-1",
             "pause",
             linkerSettings: [.unsafeFlags(["-Xlinker", "-no-pie"])]
         ),
