@@ -4,12 +4,14 @@ import PackageDescription
 func experiment(
     _ chapter: String,
     _ name: String,
-    exclude: [String] = []
+    exclude: [String] = [],
+    linkerSettings: [LinkerSetting] = []
 ) -> Target {
     .executableTarget(
         name: "ch\(chapter.prefix(2))-\(name)",
         path: "\(chapter)/\(name)",
-        exclude: exclude
+        exclude: exclude,
+        linkerSettings: linkerSettings
     )
 }
 
@@ -32,7 +34,7 @@ let package = Package(
         experiment(
             "02-process-management-1", 
             "pause",
-            exclude: ["Makefile"]
+            linkerSettings: [.unsafeFlags(["-Xlinker", "-no-pie"])]
         ),
         experiment("02-process-management-1", "spawn"),
         experiment("02-process-management-1", "spawn-by-fork-and-exec"),
