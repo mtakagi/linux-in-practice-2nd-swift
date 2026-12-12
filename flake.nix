@@ -34,6 +34,11 @@
           time
           gnuplot
         ];
+
+        # Enable the repository's git hooks (swift-format on pre-commit).
+        shellHook = ''
+          git config --local core.hooksPath .githooks 2>/dev/null || true
+        '';
       };
     };
 }
