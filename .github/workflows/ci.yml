@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest # x86_64 (matches the system in flake.nix)
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      # Cache the Nix store to speed up environment setup after the first run.
+      - uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock') }}
+
+      # Experiments are not executed here: some loop forever or call pause().
+      - name: Format check
+        run: nix develop -c swift format lint --strict -r Package.swift 0*/
+
+      - name: Build (debug)
+        run: nix develop -c swift build
+
+      - name: Build (release)
+        run: nix develop -c swift build -c release
