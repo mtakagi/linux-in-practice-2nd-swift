@@ -9,13 +9,11 @@
 - https://direct.gihyo.jp/view/item/000000002836?category_page_id=network02
 - https://github.com/satoru-takeuchi/linux-in-practice-2nd
 
-
 ## 開発環境
 
 - Ubuntu（x86_64）
 - Swift 6 / SwiftPM
 - Nix Flakesによる開発環境管理
-- ビルドには `nix develop -c swift build` を使用する。
 
 ## 実装方針
 
@@ -24,12 +22,21 @@
 - 実験対象の低水準APIを高水準APIで隠蔽しない。
 - 不必要な抽象化や外部ライブラリの導入を避ける。
 - 原著にない実験や検証も積極的に行う。
+- 静的ビルドしたい場合は libc を `#if canImport(Glibc) / #elseif canImport(Musl)` で import する（静的ビルドは musl を使うため）。
 
 ## リポジトリ構成
 
 - 章のディレクトリ構成は原著に合わせる。
 - 実験ごとにExecutable Targetを定義する。
 - `Package.swift` はルートで一元管理する。
+
+## コマンド
+
+- `nix develop -c swift build`: すべてのターゲットを動的ビルド
+- `nix develop -c swift-build-static --product <ターゲット名>`: 指定したターゲットを静的ビルド（例: `--product ch01-pause`）
+- `nix develop -c swift format lint --strict -r Package.swift 0*/`: フォーマットチェック（CIと同じ）
+- 出力先は動的ビルドが `.build/`、静的ビルドが `.build-static/`。
+- どちらのビルドにも `-c release` を指定できる。性能を測る実験はreleaseビルドを使う。
 
 ## 作業上の注意
 
