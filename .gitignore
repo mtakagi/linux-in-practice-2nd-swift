@@ -13,3 +13,6 @@ DerivedData/
 
 # Editor
 .vscode/
+
+# Experiment output
+*.data
