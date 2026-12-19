@@ -35,6 +35,9 @@
 - `nix develop -c swift build`: すべてのターゲットを動的ビルド
 - `nix develop -c swift-build-static --product <ターゲット名>`: 指定したターゲットを静的ビルド（例: `--product ch01-pause`）
 - `nix develop -c swift format lint --strict -r Package.swift 0*/`: フォーマットチェック（CIと同じ）
+- `nix develop -c clang-format --dry-run --Werror CLinux/*.c CLinux/include/*.h`: Cコードのフォーマットチェック（CIと同じ）
+- `nix develop -c clang-tidy CLinux/*.c`: Cコードの静的解析（CIと同じ）
+- コミット時に pre-commit フック（`.githooks/pre-commit`）が Swift と C のファイルを自動整形する。
 - 出力先は動的ビルドが `.build/`、静的ビルドが `.build-static/`。
 - どちらのビルドにも `-c release` を指定できる。性能を測る実験はreleaseビルドを使う。
 
