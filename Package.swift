@@ -5,12 +5,14 @@ func experiment(
     _ chapter: String,
     _ name: String,
     exclude: [String] = [],
+    swiftSettings: [SwiftSetting] = [],
     linkerSettings: [LinkerSetting] = []
 ) -> Target {
     .executableTarget(
         name: "ch\(chapter.prefix(2))-\(name)",
         path: "\(chapter)/\(name)",
         exclude: exclude,
+        swiftSettings: swiftSettings,
         linkerSettings: linkerSettings
     )
 }
@@ -39,6 +41,11 @@ let package = Package(
         experiment("02-process-management-1", "spawn"),
         experiment("02-process-management-1", "spawn-by-fork-and-exec"),
         // Chapter 03
-        experiment("03-process-scheduler", "load"),
+        experiment(
+            "03-process-scheduler",
+            "load",
+            // Keep the empty busy loop: with -O it is removed entirely.
+            swiftSettings: [.unsafeFlags(["-Onone"])]
+        ),
     ]
 )
