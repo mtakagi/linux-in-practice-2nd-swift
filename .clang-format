@@ -1,0 +1,11 @@
+---
+# Style for the C helper code (CLinux/).
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 100
+BreakBeforeBraces: Linux
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+IncludeBlocks: Preserve
+SortIncludes: Never
+...

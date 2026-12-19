@@ -64,6 +64,7 @@
           # Development tools
           git
           clang
+          clang-tools # clang-format / clang-tidy / clangd for CLinux
           pkg-config
 
           # Linux internals
@@ -79,6 +80,9 @@
         # Enable the repository's git hooks (swift-format on pre-commit).
         shellHook = ''
           git config --local core.hooksPath .githooks 2>/dev/null || true
+          # The Swift toolchain puts an unwrapped clang (which looks in /usr/include)
+          # first on PATH; prefer the Nix-wrapped clang-tools.
+          export PATH=${pkgs.clang-tools}/bin:$PATH
         '';
       };
     };

@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
-# Format staged Swift files with swift-format before committing.
+# Format staged files before committing:
+#   *.swift -> swift-format
+#   *.c *.h -> clang-format
 set -euo pipefail
 
-mapfile -d '' files < <(git diff --cached --name-only -z --diff-filter=ACMR -- '*.swift')
+mapfile -d '' swift_files < <(git diff --cached --name-only -z --diff-filter=ACMR -- '*.swift')
+mapfile -d '' c_files < <(git diff --cached --name-only -z --diff-filter=ACMR -- '*.c' '*.h')
+files=("${swift_files[@]}" "${c_files[@]}")
 [ ${#files[@]} -eq 0 ] && exit 0
 
 # Refuse partially staged files: formatting them and re-adding would also
@@ -17,10 +21,20 @@ if [ ${#partial[@]} -ne 0 ]; then
     exit 1
 fi
 
-if command -v swift >/dev/null 2>&1; then
-    swift format -i -- "${files[@]}"
-else
-    nix develop -c swift format -i -- "${files[@]}"
+# Run a command inside the Nix dev shell unless the tool is already on PATH.
+run() {
+    if command -v "$1" >/dev/null 2>&1; then
+        "$@"
+    else
+        nix develop -c "$@"
+    fi
+}
+
+if [ ${#swift_files[@]} -ne 0 ]; then
+    run swift format -i -- "${swift_files[@]}"
+fi
+if [ ${#c_files[@]} -ne 0 ]; then
+    run clang-format -i -- "${c_files[@]}"
 fi
 
 git add -- "${files[@]}"

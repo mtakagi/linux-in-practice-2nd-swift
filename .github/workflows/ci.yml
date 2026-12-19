@@ -20,6 +20,14 @@ jobs:
       - name: Format check
         run: nix develop -c swift format lint --strict -r Package.swift 0*/
 
+      - name: Format check (C)
+        run: nix develop -c clang-format --dry-run --Werror CLinux/*.c CLinux/include/*.h
+
+      - name: Static analysis (C)
+        run: |
+          nix develop -c clang-tidy CLinux/*.c
+          for f in CLinux/*.c; do nix develop -c clangd --check="$f"; done
+
       - name: Build (debug)
         run: nix develop -c swift build
 

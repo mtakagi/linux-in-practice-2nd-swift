@@ -1,0 +1,14 @@
+---
+# Static analysis for the C helper code (CLinux/).
+Checks: >
+  clang-analyzer-*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  performance-*,
+  portability-*
+WarningsAsErrors: '*'
+HeaderFilterRegex: 'CLinux/'
+CheckOptions:
+  # Feature test macros such as _GNU_SOURCE are meant to be defined.
+  bugprone-reserved-identifier.AllowedIdentifiers: '^_GNU_SOURCE$'
+...
