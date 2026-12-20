@@ -60,5 +60,12 @@ let package = Package(
             // Keep the empty busy loop: with -O it is removed entirely.
             swiftSettings: [.unsafeFlags(["-Onone"])]
         ),
+        experiment(
+            "03-process-scheduler",
+            "sched-nice",
+            dependencies: ["CLinux"],
+            // Keep the empty busy loop: with -O it is removed entirely.
+            swiftSettings: [.unsafeFlags(["-Onone"])]
+        ),
     ]
 )
