@@ -1,13 +1,13 @@
 #!/bin/bash
 # Based on https://github.com/satoru-takeuchi/linux-in-practice-2nd
 #   03-process-scheduler/multiload.sh (commit 622f40f6f6ee)
-# Copyright (c) 2022 Satoru Takeuchi, MIT License (see LICENSES/linux-in-practice-2nd.txt)
-# Modified: load.py を Swift 版の ch03-load に置き換え
+# Copyright (c) 2022 Satoru Takeuchi, MIT License (see LICENSE)
+# Modified: load.py を Swift 版の ch03-load に置き換え、.build/release から直接呼び出すよう変更
 
 MULTICPU=0
 PROGNAME=$0
 SCRIPT_DIR=$(cd $(dirname $0) && pwd)
-BIN=$(cd "$SCRIPT_DIR/.." && swift build -c release --show-bin-path)
+BIN="$SCRIPT_DIR/../.build/release"
 
 usage() {
     exec >&2

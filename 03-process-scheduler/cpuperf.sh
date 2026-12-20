@@ -1,4 +1,10 @@
 #!/bin/bash
+# Based on https://github.com/satoru-takeuchi/linux-in-practice-2nd
+#   03-process-scheduler/cpuperf.sh (commit 622f40f6f6ee)
+# Copyright (c) 2022 Satoru Takeuchi, MIT License (see LICENSE)
+# Modified: ./plot-perf.py を gnuplot の呼び出しに置き換え、SCRIPT_DIR から multiload.sh を呼び出すように変更
+
+SCRIPT_DIR=$(cd $(dirname $0) && pwd)
 
 usage() {
     exec >&2
@@ -6,8 +12,8 @@ usage() {
     1. 'cpuperf.data'というファイルに性能情報を保存する
         * エントリ数は<最大プロセス数>
         * 各行のフォーマットは'<プロセス数> <平均ターンアラウンドタイム[秒]> <スループット[プロセス/秒]>'
-    2. 性能情報をもとに平均スループットのグラフを作って'avg-tat.jpg'に保存
-    3. 同、スループットのグラフを作って'throughput.jpg'に保存
+    2. 性能情報をもとに平均スループットのグラフを作って'avg-tat.png'に保存
+    3. 同、スループットのグラフを作って'throughput.png'に保存
     
     -mオプションはmultiload.shプログラムにそのまま渡す"
     exit 1
@@ -16,7 +22,7 @@ usage() {
 measure() {
     local nproc=$1
     local opt=$2
-    bash -c "time ./multiload.sh $opt $nproc" 2>&1 | grep real | sed -n -e 's/^.*0m\([.0-9]*\)s$/\1/p' | awk -v nproc=$nproc '
+    bash -c "time $SCRIPT_DIR/multiload.sh $opt $nproc" 2>&1 | grep real | sed -n -e 's/^.*0m\([.0-9]*\)s$/\1/p' | awk -v nproc=$nproc '
 BEGIN{
     sum_tat=0
 }
@@ -54,4 +60,4 @@ for ((i=1;i<=MAX_NPROC;i++)) ; do
     measure $i $MEASURE_OPT  >>cpuperf.data
 done
 
-./plot-perf.py $MAX_NPROC
+gnuplot -e "max_nproc=$MAX_NPROC" $SCRIPT_DIR/plot-perf.gp
