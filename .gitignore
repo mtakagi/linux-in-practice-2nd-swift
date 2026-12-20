@@ -16,3 +16,4 @@ DerivedData/
 
 # Experiment output
 *.data
+*.png

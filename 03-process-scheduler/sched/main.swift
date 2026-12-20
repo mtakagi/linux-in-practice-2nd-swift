@@ -6,7 +6,13 @@ var nloopPerMsec: Int = 0
 let progname = CommandLine.arguments[0]
 
 func usage() -> Never {
-    print("使い方: \(progname) <プロセス数>")
+    print(
+        """
+        使い方: \(progname) <プロセス数>
+        * 論理CPU0上で<プロセス数>の数だけ同時に100ミリ秒程度CPUリソースを消費する負荷処理プロセスを起動した後に、すべてのプロセスの終了を待つ。
+        * "sched-<プロセス数>.png"というファイルに実行結果を示したグラフを書き出す。
+        * グラフのx軸は負荷処理プロセス開始からの経過時間[ミリ秒]、y軸は進捗[%]
+        """)
     exit(1)
 }
 
@@ -85,3 +91,5 @@ for i in 0..<concurrency {
 for _ in 0..<concurrency {
     wait(nil)
 }
+
+system("gnuplot -e 'n=\(concurrency)' 03-process-scheduler/plot-sched.gp")
